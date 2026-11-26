@@ -101,5 +101,6 @@ window.LenguaContent = (() => {
     ]}
   ];
   dictations.forEach(d=>{d.text=d.sentences.map(s=>s.join(' ')).join(' ');d.chunks=d.sentences.flat();});
+  for (const activity of [...games, ...dictations]) activity.theme = 1;
   return {games,dictations};
 })();

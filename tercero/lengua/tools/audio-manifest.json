@@ -118,5 +118,105 @@
     "file": "dictado-2-11.wav",
     "text": "un tambor pequeño. Punto.",
     "kind": "chunk"
+  },
+  {
+    "file": "dictado-faroles-0.wav",
+    "kind": "chunk",
+    "text": "Hoy colgamos faroles"
+  },
+  {
+    "file": "dictado-faroles-1.wav",
+    "kind": "chunk",
+    "text": "en la pared. Punto."
+  },
+  {
+    "file": "dictado-faroles-2.wav",
+    "kind": "chunk",
+    "text": "Hay faroles verdes. Coma."
+  },
+  {
+    "file": "dictado-faroles-3.wav",
+    "kind": "chunk",
+    "text": "rojos y dorados. Punto."
+  },
+  {
+    "file": "dictado-faroles-4.wav",
+    "kind": "chunk",
+    "text": "La luz del patio"
+  },
+  {
+    "file": "dictado-faroles-5.wav",
+    "kind": "chunk",
+    "text": "es suave. Punto."
+  },
+  {
+    "file": "dictado-faroles-6.wav",
+    "kind": "chunk",
+    "text": "Estoy feliz con"
+  },
+  {
+    "file": "dictado-faroles-7.wav",
+    "kind": "chunk",
+    "text": "el resultado. Punto."
+  },
+  {
+    "file": "dictado-faroles-full.wav",
+    "kind": "full",
+    "text": "Hoy colgamos faroles en la pared. Hay faroles verdes, rojos y dorados. La luz del patio es suave. Estoy feliz con el resultado."
+  },
+  {
+    "file": "dictado-maleta-0.wav",
+    "kind": "chunk",
+    "text": "Ayer fui al"
+  },
+  {
+    "file": "dictado-maleta-1.wav",
+    "kind": "chunk",
+    "text": "teatro con Leo. Punto."
+  },
+  {
+    "file": "dictado-maleta-2.wav",
+    "kind": "chunk",
+    "text": "En su maleta"
+  },
+  {
+    "file": "dictado-maleta-3.wav",
+    "kind": "chunk",
+    "text": "hay lápices. Coma."
+  },
+  {
+    "file": "dictado-maleta-4.wav",
+    "kind": "chunk",
+    "text": "disfraces y nueces. Punto."
+  },
+  {
+    "file": "dictado-maleta-5.wav",
+    "kind": "chunk",
+    "text": "Leo dibuja dos"
+  },
+  {
+    "file": "dictado-maleta-6.wav",
+    "kind": "chunk",
+    "text": "ciudades junto al mar. Punto."
+  },
+  {
+    "file": "dictado-maleta-7.wav",
+    "kind": "chunk",
+    "text": "Hoy lleva un"
+  },
+  {
+    "file": "dictado-maleta-8.wav",
+    "kind": "chunk",
+    "text": "disfraz de rey. Punto."
+  },
+  {
+    "file": "dictado-maleta-full.wav",
+    "kind": "full",
+    "text": "Ayer fui al teatro con Leo. En su maleta hay lápices, disfraces y nueces. Leo dibuja dos ciudades junto al mar. Hoy lleva un disfraz de rey."
+  },
+  {
+    "file": "farol-deseos.wav",
+    "kind": "full",
+    "text": "En la última tarde del año, Vera llevó un farol de papel a casa de su primo Leo, en Molina de Segura. Querían llenar el farol de deseos para el año nuevo. Al abrir la puerta del patio, una ráfaga de viento se llevó el papel de Vera. Leo lo encontró entre las ramas de un limonero, pero el papel se había roto. Vera estaba triste. Leo le dio un papel nuevo y los dos dibujaron un puente. Vera quería aprender a montar en bici y cruzarlo con su primo. Cuando llegaron los abuelos, encendieron una luz pequeña a pilas dentro del farol. Al verlo brillar, Vera se sonrió. Su deseo ya tenía compañía."
   }
 ]

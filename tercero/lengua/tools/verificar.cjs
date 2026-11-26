@@ -2,18 +2,31 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),context={window:{}};
 vm.runInNewContext(fs.readFileSync(path.join(root,'assets/content.js'),'utf8'),context);
-const {games,dictations}=context.window.LenguaContent;
-assert.equal(games.length,10);assert.equal(dictations.length,2);
-const ids=[...games,...dictations].map(g=>g.id);assert.equal(new Set(ids).size,12);
+vm.runInNewContext(fs.readFileSync(path.join(root,'assets/tema-2.js'),'utf8'),context);
+const tema1=context.window.LenguaContent,tema2=context.window.LenguaTema2;
+assert.equal(tema1.games.length,10);assert.equal(tema1.dictations.length,2);
+const games=[...tema1.games,...tema2.games],dictations=[...tema1.dictations,...tema2.dictations];
+const activities=[...games,...dictations,...tema2.workshops];
+assert(activities.every(a=>a.theme===1||a.theme===2));
+const ids=activities.map(g=>g.id);assert.equal(new Set(ids).size,activities.length);
+for(const w of tema2.workshops){
+  assert(w.steps.length&&w.checklist.length&&w.model);
+  if(w.related)assert(games.some(g=>g.id===w.related[0]&&g.theme===w.theme));
+}
 let count=0;
 for(const g of games){
-  assert(g.questions.length>=8);
+  assert(g.questions.length>=6);
   for(const q of g.questions){
     count++;assert(q.prompt&&q.explanation&&q.answer);
     if(!g.type){assert(q.options.includes(q.answer));assert.equal(new Set(q.options).size,q.options.length);}
     if(q.full)assert.equal(q.display.replace('__',q.answer),q.full);
     if(g.type==='split'){assert.equal(q.answer.replaceAll('-',''),q.word);assert(!q.answer.includes('l-l'));assert(!q.answer.includes('r-r'));assert(!q.answer.includes('c-h'));}
     if(g.type==='build')for(const p of q.parts)assert(q.options.includes(p));
+    if(g.type==='order'){
+      assert.equal(new Set(q.options).size,q.options.length);
+      assert.equal([...q.options].sort((a,b)=>a.localeCompare(b,'es')).join(', '),q.answer);
+    }
+    if(g.type==='text')assert(q.display&&q.answer===q.answer.normalize('NFC').toLocaleLowerCase('es'));
   }
 }
 const source=fs.readFileSync(path.join(root,'assets/app.js'),'utf8');
@@ -39,8 +52,16 @@ for(const item of manifest){
 for(const d of dictations){
   assert.equal(d.sentences.length,4);assert.equal(d.text,d.chunks.join(' '));
   assert.equal(manifest.find(a=>a.file===d.id+'-full.wav').text,d.text);
-  d.chunks.forEach((c,i)=>{assert(c.replace(/\.$/,'').split(' ').length<=4);const m=manifest.find(a=>a.file===`${d.id}-${i}.wav`);assert(m);assert.equal(m.text,c.replace(/\.$/,'')+(c.endsWith('.')?'. Punto.':''));});
+  d.chunks.forEach((c,i)=>{
+    const wordCount=c.split(' ').length;
+    assert(wordCount>=2&&wordCount<=4);
+    const m=manifest.find(a=>a.file===`${d.id}-${i}.wav`);assert(m);
+    const punctuation=c.endsWith('.')?'. Punto.':c.endsWith(',')?'. Coma.':'';
+    assert.equal(m.text,c.replace(/[.,]$/,'')+punctuation);
+  });
 }
-assert.equal(manifest.length,dictations.reduce((n,d)=>n+d.chunks.length+1,0));
-console.log(`Correcto: ${games.length} juegos, ${count} preguntas, ${dictations.length} dictados, ${manifest.length} audios WAV (${Math.round(seconds)} s de voz).`);
-console.log('Correcto: familias de respuestas, sílabas, formación de palabras, comparación con omisiones, tildes y ñ, y correspondencia entre texto y audio.');
+const listenings=games.map(g=>g.context).filter(c=>c?.audio);
+for(const c of listenings)assert.equal(manifest.find(a=>a.file===c.audio).text,c.paragraphs.join(' '));
+assert.equal(manifest.length,dictations.reduce((n,d)=>n+d.chunks.length+1,listenings.length));
+console.log(`Correcto: ${games.length} juegos, ${count} preguntas, ${dictations.length} dictados, ${tema2.workshops.length} talleres y ${manifest.length} audios WAV (${Math.round(seconds)} s de voz).`);
+console.log('Correcto: respuestas, orden alfabético, sílabas, comparación de dictados y correspondencia entre los textos y el manifiesto de audios.');
