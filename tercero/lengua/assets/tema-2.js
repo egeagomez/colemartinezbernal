@@ -40,6 +40,14 @@ window.LenguaTema2 = (() => {
     ],
     numbered: true
   };
+  const poetry = {
+    terms: [
+      ['Poema', 'Texto literario que puede expresar emociones, contar algo o jugar con el ritmo y los sonidos. A menudo está escrito en versos.'],
+      ['Verso', 'Una línea del poema. En el ejemplo, «Canta el agua del río» es un verso.'],
+      ['Estrofa', 'Grupo de versos. En muchos poemas, un espacio separa unas estrofas de otras.']
+    ],
+    example: ['Canta el agua del río.\nLa luna mira el puente.', 'Se enciende un farol.\nLa noche cambia de color.']
+  };
   const story = {
     title: 'El farol de los deseos',
     audio: 'farol-deseos.wav',
@@ -97,14 +105,14 @@ window.LenguaTema2 = (() => {
       ], {context: traditions}),
 
     game('coplas', 'Coplas con ritmo', '🎵', 'Literatura', 'Lee los versos en voz alta y encuentra sus ecos.',
-      'Cada línea es un verso. Los versos se agrupan en estrofas. Para oír la rima, fíjate en el final de los versos.', [
+      'Lee las coplas en voz alta. Para oír la rima, fíjate en cómo terminan los versos.', [
         q('¿Cuántos versos tiene la primera copla?', ['4', '2', '8'], '4', 'Cada fila del poema es un verso. La primera copla tiene cuatro filas.'),
         q('¿Cuántas estrofas ves?', ['2', '4', '8'], '2', 'Hay dos grupos de versos, separados por un espacio.'),
         q('¿Qué palabras riman en la primera copla?', ['gorrión y corazón', 'huerta y luna', 'puente y canta'], 'gorrión y corazón', '«Gorrión» y «corazón» suenan igual desde la vocal tónica: -ón.'),
         q('¿Qué dos versos riman en la segunda copla?', ['El segundo y el cuarto', 'El primero y el tercero', 'El primero y el segundo'], 'El segundo y el cuarto', '«Encendido» y «ruido» comparten el final -ido.'),
         q('¿Qué palabra rima con «cantor»?', ['flor', 'hoja', 'viento'], 'flor', '«Cantor» y «flor» comparten el sonido final -or.'),
         q('¿Qué verso habla del farol como si pudiera bailar?', ['baila sin hacer ruido.', 'tengo un farol encendido.', 'En el patio de mi casa'], 'baila sin hacer ruido.', 'El farol se mueve con el viento. La copla imagina ese movimiento como un baile.')
-      ], {context: verse}),
+      ], {context: verse, poetry}),
 
     game('sinonimos', 'Palabras que hacen equipo', '🤝', 'Sinónimos', 'Cambia una palabra y conserva el sentido de la frase.',
       'Los sinónimos tienen un significado igual o parecido. Lee toda la frase para elegir una palabra que encaje.', [
@@ -280,6 +288,7 @@ window.LenguaTema2 = (() => {
     {
       id: 'taller-copla', title: 'Tu primera copla', icon: '🎼', theme: 2, skill: 'Creación literaria',
       desc: 'Escribe cuatro versos y pruébalos en voz alta.',
+      poetry,
       steps: ['Elige un lugar cercano, una fiesta o un rincón que te guste.', 'Escribe cuatro versos. Puedes usar los finales «flor» y «color» en el segundo y el cuarto verso.', 'Lee tu copla en voz alta. Ajusta las palabras para que te guste cómo suena. Si quieres, recítala a alguien.'],
       related: ['coplas', 'Abrir las coplas del juego'],
       label: 'Mi copla',

@@ -9,6 +9,10 @@ Abre [la página de Lengua](index.html) en el navegador. El selector **Todos / T
 
 Los juegos dan explicaciones al comprobar las respuestas. Se pueden repetir sin cronómetro. Los dictados tienen un modo manual y dos ritmos automáticos. Cada fragmento se lee dos veces, con 1,7 segundos entre repeticiones. El Tema 2 anuncia las comas y los puntos durante el dictado por fragmentos. En el modo de escritura en pantalla, la comparación cuenta palabras y tildes. Para revisar mayúsculas y puntuación se usa el modelo. Los talleres se pueden hacer en papel o en pantalla y se cierran con una lista de revisión. Los mejores resultados, filtros y borradores se guardan en el navegador cuando el almacenamiento está disponible.
 
+**Repasar mis fallos** vuelve a mostrar los retos que quedaron pendientes. Al terminar un juego puedes repasar los de ese juego. También puedes acceder desde la portada y repasar los pendientes del tema seleccionado. Se guardan en el navegador y se retiran al acertarlos. El repaso conserva la puntuación de la partida. En los dictados con teclado, la corrección permite volver a escuchar los fragmentos que contienen palabras incorrectas, añadidas u omitidas.
+
+«Coplas con ritmo» y «Tu primera copla» incluyen un desplegable con las definiciones de poema, verso y estrofa y un ejemplo contado por versos y estrofas.
+
 ## Relación con el currículo de Murcia
 
 El Tema 2 parte de las fotos del libro facilitadas por la familia, páginas 39 a 53. Los juegos usan textos, preguntas, ejemplos y audios originales. Las fotos quedan fuera del sitio. En noviembre de 2026, la referencia curricular consultada para 3.º es el anexo III del Decreto 209/2022, Lengua Castellana y Literatura, segundo ciclo de Primaria. [Decreto 209/2022 (BORM)](https://www.carm.es/web/descarga?ALIAS=ARCH&ARCHIVO=Decreto+209-2022+Educacion+Primaria.pdf&IDCONTENIDO=180807&IDTIPO=60&RASTRO=c1655%24m3993%2C21259) · [Normativa curricular de la CARM](https://www.carm.es/web/pagina?IDCONTENIDO=21259&IDTIPO=100&RASTRO=c1635%24m3993) · [Real Decreto 157/2022 (BOE)](https://www.boe.es/eli/es/rd/2022/03/01/157/con)

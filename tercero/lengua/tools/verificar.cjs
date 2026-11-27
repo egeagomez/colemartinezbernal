@@ -30,8 +30,12 @@ for(const g of games){
   }
 }
 const source=fs.readFileSync(path.join(root,'assets/app.js'),'utf8');
-const compareSource=source.slice(source.indexOf('  function compareWords('),source.indexOf('  function startDictation('));
-vm.runInNewContext(compareSource+';globalThis.compare=compareWords;',context);
+const idSource=source.slice(source.indexOf('  const questionId ='),source.indexOf('  const questionBank ='));
+vm.runInNewContext(idSource+';globalThis.questionId=questionId;',context);
+const questionIds=games.flatMap(g=>g.questions.map(q=>context.questionId(g,q)));
+assert.equal(new Set(questionIds).size, count);
+const dictationSource=source.slice(source.indexOf('  function tokenizeWords('),source.indexOf('  function dictationReview('));
+vm.runInNewContext(dictationSource+';globalThis.compare=compareWords;globalThis.missedChunks=missedDictationChunks;',context);
 assert.equal(context.compare('Amparo lleva un sombrero.','Amparo lleva un sombrero.').correct,4);
 assert.equal(context.compare('Amparo lleva un sombrero.','Amparo un sombrero.').correct,3);
 assert.equal(context.compare('El árbol tiene sombra.','El arbol tiene sombra.').correct,3);
@@ -40,6 +44,12 @@ assert.equal(context.compare('El campo.','El campo verde.').extra,1);
 assert.equal(context.compare('El campo.','').correct,0);
 assert.equal(context.compare('El árbol.','El a\u0301rbol.').correct,2);
 assert.equal(context.compare('El campo.','el CAMPO').correct,2);
+const sampleChunks=['El niño','lee en casa.','El árbol','tiene sombra.'];
+const sampleText=sampleChunks.join(' ');
+const missedChunks=actual=>Array.from(context.missedChunks(sampleChunks,context.compare(sampleText,actual).rows));
+assert.deepEqual(missedChunks(sampleText),[]);
+assert.deepEqual(missedChunks('El nino lee en casa. El arbol tiene sombra.'),[0,2]);
+assert.deepEqual(missedChunks('El niño lee casa. El árbol tiene sombra extra.'),[1,3]);
 const manifest=JSON.parse(fs.readFileSync(path.join(__dirname,'audio-manifest.json'),'utf8'));
 let seconds=0;
 for(const item of manifest){
