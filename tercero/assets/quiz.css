@@ -40,6 +40,11 @@ body {
 .quiz-progress { width: 100%; height: 12px; accent-color: var(--teal); }
 .quiz-example { margin: 6px auto 12px; font-size: 3.2rem; text-align: center; }
 .quiz-blank { color: var(--teal); white-space: nowrap; }
+.quiz-context, .quiz-listening { margin: 14px 0; }
+.quiz-context { white-space: pre-line; }
+.quiz-listening audio { display: block; width: min(100%, 340px); margin-bottom: 8px; }
+.quiz-listening summary { cursor: pointer; color: var(--teal); }
+.quiz-listening details p { margin-top: 6px; }
 
 .cell-figure { width: min(100%, 480px); margin: 12px auto 18px; text-align: center; }
 .cell-figure figcaption { margin-bottom: 6px; color: var(--muted); font-size: .84rem; }

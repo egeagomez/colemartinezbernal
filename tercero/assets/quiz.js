@@ -178,6 +178,11 @@
     app.innerHTML = frame(`<p class="progress-label">Challenge ${state.index + 1} of ${state.questions.length}</p>
       <progress class="quiz-progress" aria-label="Progress" value="${state.index}" max="${state.questions.length}"></progress>
       <h2 class="question" id="quiz-question" tabindex="-1">${question.prompt.replace('___', '<span class="quiz-blank">_____</span>')}</h2>
+      ${question.context ? `<p class="rule quiz-context">${question.context}</p>` : ''}
+      ${question.audio ? `<div class="quiz-listening">
+        <audio controls preload="none" src="${question.audio.src}" aria-label="Listen to the English recording"></audio>
+        <details><summary>Read the audio transcript</summary><p>${question.audio.transcript}</p></details>
+      </div>` : ''}
       <form id="answer-form">
         <div id="quiz-task">${taskMarkup(question)}</div>
         <div id="quiz-feedback" role="status" aria-live="polite"></div>
@@ -253,6 +258,7 @@
 
   function finish() {
     const { game, score, questions } = state;
+    const roundMistakes = questions.filter(question => pending.has(question.id));
     const percentage = Math.round(score * 100 / questions.length);
     if (game.id !== 'review') {
       records[game.id] = { best: Math.max(records[game.id]?.best ?? 0, percentage) };
@@ -262,10 +268,12 @@
       <div class="trophy" aria-hidden="true">🏆</div>
       <h2 tabindex="-1" id="quiz-result">Round complete!</h2>
       <div class="grade">${score} / ${questions.length}</div><p>Correct answers</p>
+      ${roundMistakes.length ? `<p>${roundMistakes.length} to practise again from this round.</p>` : ''}
       <div class="check-row">
         ${game.id !== 'review' ? button('replay', 'Play again', 'secondary') : ''}
         <a class="button" href="#">All games</a>
-        ${pending.size ? button('review', 'Review my mistakes →', 'gold') : ''}
+        ${roundMistakes.length ? button('review-round', 'Review mistakes from this round →', 'gold') : ''}
+        ${pending.size > roundMistakes.length ? button('review', 'Review all saved mistakes →', 'secondary') : ''}
       </div>
     </div>`);
     byId('quiz-result').focus();
@@ -337,6 +345,9 @@
     if (action === 'next') advance();
     else if (action === 'continue') showQuestion();
     else if (action === 'replay') start(state.game);
+    else if (action === 'review-round') {
+      start({ id: 'review', title: 'Review mistakes from this round', questions: state.questions.filter(question => pending.has(question.id)) });
+    }
     else if (action === 'review') {
       if (location.hash === '#review') route();
       else location.hash = 'review';

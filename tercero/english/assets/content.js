@@ -103,7 +103,7 @@ window.PracticeContent = (() => {
     subject: 'English',
     title: 'English',
     accent: 'Club',
-    unit: 'Sports, days and yoga',
+    unit: 'Unit 1 · Sports, days and yoga',
     description: 'Practise the words and questions for your English test.',
     mascot: '🏅'
   };

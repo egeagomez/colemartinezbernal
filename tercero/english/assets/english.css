@@ -17,6 +17,14 @@ body {
 
 .quiz-card { --card-color: #c27955; }
 
+.course { text-decoration: none; }
+.english-units-heading { padding: 40px 0 24px; }
+.english-units { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.english-units .card { --card-color: #c27955; }
+.english-units .card + .card { --card-color: #638650; }
+.english-units h2 { margin-bottom: 8px; }
+.english-units .button { align-self: flex-start; margin-top: 16px; }
+
 .english-print {
   display: flex;
   align-items: center;
@@ -26,3 +34,8 @@ body {
 }
 
 .english-print p { margin-top: 4px; }
+
+@media (max-width: 650px) {
+  .english-units { grid-template-columns: 1fr; }
+  .english-units-heading { padding-top: 30px; }
+}
