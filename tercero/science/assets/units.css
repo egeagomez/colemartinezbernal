@@ -1,0 +1,27 @@
+.units-heading {
+  margin: 36px 0 24px;
+}
+
+.science-units {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.science-units .card {
+  --card-color: #246c62;
+  min-height: 260px;
+}
+
+.science-units .card p {
+  margin-top: 10px;
+}
+
+.science-units .button {
+  align-self: flex-start;
+  margin-top: 16px;
+}
+
+@media (max-width: 580px) {
+  .science-units {
+    grid-template-columns: 1fr;
+  }
+}

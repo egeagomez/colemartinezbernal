@@ -7,9 +7,14 @@
   <title>Science Lab · Science 3.º</title>
   <link rel="icon" href="../../icono.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="../assets/quiz.css">
-  <script src="assets/content.js?v=quiz" defer></script>
-  <script src="../assets/quiz.js" defer></script>
+  <link rel="stylesheet" href="assets/units.css">
+  <script>
+    function openLegacyGame() {
+      if (location.hash.length > 1) location.replace('unit-1/index.html' + location.hash);
+    }
+    window.addEventListener('hashchange', openLegacyGame);
+    openLegacyGame();
+  </script>
 </head>
 <body>
   <div class="shell">
@@ -17,9 +22,26 @@
       <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">🔬</span><span>Science Lab<small>Science · 3.º de Primaria</small></span></a>
       <a class="course" href="../" lang="es">← Asignaturas</a>
     </header>
-    <main id="app"></main>
+    <main aria-labelledby="units-heading">
+      <h1 class="units-heading" id="units-heading">Choose your <span class="highlight">unit</span></h1>
+      <div class="cards science-units">
+        <a class="card" href="unit-1/index.html">
+          <span class="card-icon" aria-hidden="true">🔬</span>
+          <h2>Unit 1 · Living things</h2>
+          <p>Vital functions, animal and plant cells, levels of organisation and the five kingdoms.</p>
+          <span class="card-foot">13 games, including a practice test</span>
+          <span class="button">Open Unit 1 →</span>
+        </a>
+        <a class="card" href="unit-2/index.html">
+          <span class="card-icon" aria-hidden="true">🐸</span>
+          <h2>Unit 2 · Vertebrate animals</h2>
+          <p>The five vertebrate groups, how animals live and the life cycle of a frog.</p>
+          <span class="card-foot">13 games, including a practice test</span>
+          <span class="button">Open Unit 2 →</span>
+        </a>
+      </div>
+    </main>
     <footer lang="es">Francisco Martínez Bernal · Molina de Segura</footer>
   </div>
-  <noscript lang="es">Activa JavaScript para jugar.</noscript>
 </body>
 </html>
